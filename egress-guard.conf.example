@@ -1,0 +1,32 @@
+# Copy to egress-guard.conf, edit, then run install.sh.
+# Comments must be on their own lines.
+[egress]
+# NIC that carries public traffic. Find it with `ip -br addr` (Oracle A1 shapes use enp0s6).
+iface = eth0
+
+# Provider cap in DECIMAL bytes. 10000000000000 is 10 TB; if your provider means TiB,
+# keeping the decimal figure leaves about 10% margin.
+cap_bytes = 10000000000000
+
+# Thresholds, percent of cap_bytes used this UTC month.
+warn_pct  = 70
+alert_pct = 85
+# soft: reject NEW inbound connections on the ports below; existing sessions carry on.
+soft_pct  = 93
+# hard: soft, plus hard_cmd. Leave room for the stop to take effect.
+hard_pct  = 97
+
+# Comma-separated ports your service accepts new sessions on. Do NOT list your SSH port.
+ports_tcp = 443
+ports_udp = 443
+
+# Shell commands run as root. hard_cmd runs every minute while usage is at the hard level,
+# so it must be safe to repeat. restore_cmd runs once, at the month rollover, after a hard stop.
+# Empty means: do nothing beyond the block.
+hard_cmd =
+restore_cmd =
+# hard_cmd    = systemctl --no-block stop myapp.service
+# restore_cmd = systemctl start myapp.service
+
+state  = /var/lib/egress-guard/state.json
+status = /var/lib/egress-guard/status.json

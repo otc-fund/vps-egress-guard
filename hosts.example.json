@@ -1,0 +1,4 @@
+{
+  "web-1": ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "user@server.example.com"],
+  "web-2": ["ssh", "-i", "/path/to/key", "-o", "BatchMode=yes", "user@server2.example.com"]
+}

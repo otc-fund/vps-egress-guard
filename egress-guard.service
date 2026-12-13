@@ -1,0 +1,8 @@
+[Unit]
+Description=Monthly egress budget guard
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/egress-guard.py
+Nice=10
